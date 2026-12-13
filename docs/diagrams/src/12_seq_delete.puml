@@ -1,7 +1,6 @@
 @startuml
 !include skin.iuml
 title Sequence diagram: Delete faculty
-autonumber
 actor Administrator as A
 participant ":FacultyController" as C
 participant ":FacultyService" as FS

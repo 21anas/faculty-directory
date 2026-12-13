@@ -29,12 +29,12 @@ A web directory where anyone can browse and search the faculty members of severa
 Four layers with MVC in the presentation layer:
 
 ```
-public/index.php (front controller) -> Router -> Controllers -> Services -> Repositories -> MySQL
+public/index.php (single entry point) -> Router -> Controllers -> Services -> Repositories -> MySQL
                                                       |
                                                     Views (PHP + Bootstrap templates)
 ```
 
-Design patterns: Front Controller, Strategy (search filters), Repository, Singleton (database connection), Template Method (admin list/form controllers).
+Architectural styles: client-server, layered (four layers), MVC. Design patterns (Lecture 9): Singleton (database connection), Immutable (readonly model classes), Delegation (services delegate to repositories).
 
 ## Run it on XAMPP
 
@@ -54,7 +54,7 @@ php -S localhost:8000 -t public public/index.php
 
 ## Tests
 
-Automated tests (42 tests) run against a separate database, `faculty_directory_test`, which they rebuild from the SQL files:
+Automated tests (45 tests) run against a separate database, `faculty_directory_test`, which they rebuild from the SQL files:
 
 ```
 phpunit
@@ -79,7 +79,7 @@ Load a fresh database first, because the test cases expect the seed data.
 | `app/Repositories` | All SQL |
 | `app/Models` | Domain classes |
 | `app/Views` | Page templates |
-| `public` | Front controller, CSS, JavaScript, vendor files |
+| `public` | Entry point (index.php), CSS, JavaScript, vendor files |
 | `database` | `schema.sql` and `seed.sql` |
 | `tests` | PHPUnit tests and the browser test script |
 | `docs` | SRS v2.0, diagrams (PlantUML sources and PNG), screenshots, test results, poster, test video |

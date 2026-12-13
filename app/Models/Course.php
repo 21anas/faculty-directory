@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-/** A course offered by exactly one university (BR-4). */
+/**
+ * Design pattern: IMMUTABLE. Every property is readonly and set only in the
+ * constructor; no method changes the object after it is created.
+ * A course offered by exactly one university (BR-4). */
 final class Course
 {
     public function __construct(

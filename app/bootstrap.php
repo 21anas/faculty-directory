@@ -24,7 +24,7 @@ function e(mixed $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** Build an application URL relative to the front controller. */
+/** Build an application URL relative to the entry point. */
 function url(string $path = '', array $query = []): string
 {
     return \App\Core\Router::baseUrl() . '/' . ltrim($path, '/') . ($query ? '?' . http_build_query($query) : '');

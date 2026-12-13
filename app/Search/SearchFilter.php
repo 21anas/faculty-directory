@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Search;
 
 /**
- * Design pattern: STRATEGY.
+ * Common interface of the search filters (polymorphism).
  * Each filter knows how to turn one search criterion into a SQL condition.
  * The repository combines the active filters with AND (resolves TBD-2), so a new
  * criterion is added by writing one new class, without changing the repository.

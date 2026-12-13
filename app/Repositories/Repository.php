@@ -7,8 +7,8 @@ use App\Core\Database;
 use PDO;
 
 /**
- * Design pattern: REPOSITORY.
- * Repositories are the only classes that talk to the database (NFR-13).
+ * Data access layer: repositories are the only classes that talk to the
+ * database (layered architecture, NFR-13).
  * Every query uses prepared statements with bound parameters (NFR-4).
  */
 abstract class Repository

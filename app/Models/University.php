@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-/** A university in the directory. */
+/**
+ * Design pattern: IMMUTABLE. Every property is readonly and set only in the
+ * constructor; no method changes the object after it is created.
+ * A university in the directory. */
 final class University
 {
     public function __construct(

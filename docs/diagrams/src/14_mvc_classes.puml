@@ -61,7 +61,7 @@ package "Controllers (C)" {
     + confirmDelete()
     + destroy()
   }
-  abstract class "CatalogController\n<<Template Method>>" as CatalogController {
+  abstract class "CatalogController" as CatalogController {
     + index()
     + store()
     + update()

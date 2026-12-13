@@ -3,13 +3,13 @@
 title Communication diagram: Add faculty
 skinparam linetype polyline
 actor Administrator as A
-rectangle ":FacultyController" as C
-rectangle ":AuthService" as AU
-rectangle ":FacultyService" as FS
-rectangle ":CourseRepository" as CR
-rectangle ":FacultyRepository" as FR
-rectangle ":Session" as S
-database ":MySQL" as DB
+rectangle "<u>:FacultyController</u>" as C
+rectangle "<u>:AuthService</u>" as AU
+rectangle "<u>:FacultyService</u>" as FS
+rectangle "<u>:CourseRepository</u>" as CR
+rectangle "<u>:FacultyRepository</u>" as FR
+rectangle "<u>:Session</u>" as S
+rectangle "<u>:Database</u>" as DB
 A -right-> C : 1: store(form)
 C -down-> AU : 2: currentAdmin()
 C -right-> FS : 3: create(data)

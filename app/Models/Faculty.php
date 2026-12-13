@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-/** A faculty or staff member with the department and the linked courses and labels. */
+/**
+ * Design pattern: IMMUTABLE. Every property is readonly and set only in the
+ * constructor; no method changes the object after it is created.
+ * A faculty or staff member with the department and the linked courses and labels. */
 final class Faculty
 {
     /**

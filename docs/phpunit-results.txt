@@ -15,6 +15,10 @@ Catalog Service (Tests\Unit\CatalogService)
  [x] Labels add rename and delete
  [x] Label in use cannot be deleted
 
+Design Patterns (Tests\Unit\DesignPatterns)
+ [x] Singleton returns the same connection
+ [x] Model is immutable
+
 Directory Service (Tests\Unit\DirectoryService)
  [x] Browse shows only published profiles
  [x] Results are sorted by name and paged
@@ -23,6 +27,7 @@ Directory Service (Tests\Unit\DirectoryService)
  [x] Filter by course and interest
  [x] No results
  [x] Invalid criteria give guidance
+ [x] Name length boundaries
  [x] Department from another university is rejected
  [x] Profile has links and hides unpublished
 

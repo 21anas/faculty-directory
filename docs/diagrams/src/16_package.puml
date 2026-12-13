@@ -1,0 +1,36 @@
+@startuml
+!include skin.iuml
+title Package diagram
+skinparam packageStyle folder
+left to right direction
+package "public" as pub {
+}
+package "app" {
+  package "Core" as core {
+  }
+  package "Controllers" as ctl {
+    package "Admin" as adm {
+    }
+  }
+  package "Views" as vw {
+  }
+  package "Services" as svc {
+  }
+  package "Search" as sch {
+  }
+  package "Repositories" as rep {
+  }
+  package "Models" as mdl {
+  }
+}
+package "database" as db {
+}
+pub ..> core : <<use>>
+ctl ..> core : <<use>>
+ctl ..> svc : <<use>>
+ctl ..> vw : <<use>>
+svc ..> rep : <<use>>
+svc ..> sch : <<use>>
+rep ..> mdl : <<use>>
+rep ..> db : <<use>>
+@enduml

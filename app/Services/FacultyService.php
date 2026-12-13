@@ -13,6 +13,10 @@ use App\Repositories\FacultyRepository;
 use App\Repositories\LabelRepository;
 
 /**
+ * Design pattern: DELEGATION. The service keeps an association to
+ * FacultyRepository and delegates the data work to it (for example list()
+ * calls findAllForAdmin()) instead of inheriting from it.
+ *
  * Administrator use cases on faculty records: add, view, update, delete.
  * Order for every write: (authorize in the controller) then validate, then save, then confirm.
  */

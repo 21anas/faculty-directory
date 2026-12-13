@@ -1,7 +1,6 @@
 @startuml
 !include skin.iuml
 title Sequence diagram: Add faculty (implemented classes)
-autonumber
 actor Administrator as A
 participant ":index.php\n<<front controller>>" as FC
 participant ":Router" as R

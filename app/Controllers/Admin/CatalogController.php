@@ -10,9 +10,9 @@ use App\Core\ValidationException;
 /**
  * Shared list / form / delete flow for the simple reference lists
  * (universities, departments, courses, expertise, interests).
- * Design pattern: TEMPLATE METHOD. This class fixes the steps
- * (authorize, validate through the service, save, confirm); each subclass
- * fills in its own fields, rows and save / delete calls.
+ * This abstract class fixes the steps once (authorize, validate through
+ * the service, save, confirm); each subclass fills in its own fields, rows
+ * and save / delete calls (inheritance and polymorphism).
  */
 abstract class CatalogController extends Controller
 {

@@ -1,0 +1,49 @@
+@startuml
+!include skin.iuml
+title Design patterns applied (Lecture 9)
+hide empty members
+package "Singleton (creational)" {
+  class Database {
+    - {static} instance : PDO
+    - Database()
+    + {static} connection() : PDO
+  }
+  note bottom of Database
+    Private constructor; the first call
+    creates the one connection and
+    every later call returns it.
+  end note
+}
+package "Immutable (creational)" {
+  class Faculty {
+    - facultyId : int {readOnly}
+    - name : String {readOnly}
+    - published : boolean {readOnly}
+    + Faculty(...)
+    + initials() : String
+  }
+  note bottom of Faculty
+    Values are set only in the
+    constructor; no method changes them.
+    Same for University, Department,
+    Course, Label, Admin.
+  end note
+}
+package "Delegation (structural)" {
+  class FacultyService {
+    + list(name) : Faculty[]
+    + delete(id) : String
+  }
+  class FacultyRepository {
+    + findAllForAdmin(name) : Faculty[]
+    + delete(id) : boolean
+  }
+  FacultyService "1" --> "1" FacultyRepository : delegates to >
+  note bottom of FacultyService
+    list() calls findAllForAdmin();
+    the service reuses the repository's
+    method through an association,
+    not through inheritance.
+  end note
+}
+@enduml

@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-/** An administrator account. The password is stored only as a hash (NFR-7). */
+/**
+ * Design pattern: IMMUTABLE. Every property is readonly and set only in the
+ * constructor; no method changes the object after it is created.
+ * An administrator account. The password is stored only as a hash (NFR-7). */
 final class Admin
 {
     public function __construct(

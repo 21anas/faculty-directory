@@ -75,3 +75,5 @@ skinparam note {
   BackgroundColor #FFFBEA
   BorderColor #C9B458
 }
+skinparam classAttributeIconSize 0
+hide circle

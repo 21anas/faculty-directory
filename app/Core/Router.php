@@ -6,7 +6,7 @@ namespace App\Core;
 /**
  * Maps "METHOD /path" to a controller action.
  * Works together with public/index.php, the single entry point
- * (design pattern: FRONT CONTROLLER).
+ * (the "C" of MVC starts here).
  */
 final class Router
 {
@@ -42,7 +42,7 @@ final class Router
         (new $class())->$action();
     }
 
-    /** Base URL of the front controller, e.g. "/faculty-directory/public" or "". */
+    /** Base URL of the entry point, e.g. "/faculty-directory/public" or "". */
     public static function baseUrl(): string
     {
         return self::assetBase();

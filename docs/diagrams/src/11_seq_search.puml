@@ -1,13 +1,12 @@
 @startuml
 !include skin.iuml
 title Sequence diagram: Search / filter faculty
-autonumber
 actor "Public user" as U
 participant ":DirectoryController" as C
 participant ":SearchCriteria" as SC
 participant ":DirectoryService" as DS
 participant ":FacultyRepository" as FR
-participant "filter:SearchFilter\n<<strategy>>" as F
+participant "filter:SearchFilter" as F
 database ":MySQL" as DB
 participant ":View" as V
 U -> C : GET /?q=..&university=..&expertise=..

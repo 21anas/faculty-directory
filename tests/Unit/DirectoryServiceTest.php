@@ -69,6 +69,17 @@ final class DirectoryServiceTest extends DatabaseTestCase
         }
     }
 
+    /** Boundary value analysis on the name criterion (valid lengths 2 to 100). */
+    public function testNameLengthBoundaries(): void
+    {
+        $s = new DirectoryService();
+        $this->assertArrayHasKey('q', $s->validate(new SearchCriteria(name: 'a')));                  // 1: invalid
+        $this->assertSame([], $s->validate(new SearchCriteria(name: 'ab')));                          // 2: valid
+        $this->assertSame([], $s->validate(new SearchCriteria(name: str_repeat('a', 100))));          // 100: valid
+        $this->assertArrayHasKey('q', $s->validate(new SearchCriteria(name: str_repeat('a', 101)))); // 101: invalid
+        $this->assertSame([], $s->validate(new SearchCriteria()));                                    // empty: show all
+    }
+
     public function testDepartmentFromAnotherUniversityIsRejected(): void
     {
         $this->expectException(ValidationException::class);

@@ -21,7 +21,6 @@ rectangle "Online Faculty Staff Directory" {
 V --> UC1
 V --> UC2
 V --> UC3
-UC1 <.. UC2 : <<extend>>
 A --> UC5
 A --> UC6
 A --> UC7

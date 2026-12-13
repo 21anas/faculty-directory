@@ -1,6 +1,6 @@
 @startuml
 !include skin.iuml
-title State machine diagram: faculty record
+title State diagram: faculty record
 [*] --> Hidden : add (published off)
 [*] --> Published : add (published on)
 Hidden --> Published : update [published = on]

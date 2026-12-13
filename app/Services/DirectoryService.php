@@ -19,7 +19,11 @@ use App\Search\SearchCriteria;
 use App\Search\SearchResult;
 use App\Search\UniversityFilter;
 
-/** Public side of the directory: browse, search / filter and view profiles. */
+/**
+ * Public side of the directory: browse, search / filter and view profiles.
+ * Design pattern: DELEGATION. search() and getProfile() delegate to
+ * FacultyRepository through an association.
+ */
 final class DirectoryService
 {
     public const MAX_NAME_LENGTH = 100;
@@ -31,7 +35,7 @@ final class DirectoryService
         $this->faculty = $faculty ?? new FacultyRepository();
     }
 
-    /** The search strategies used by the directory (Strategy pattern). */
+    /** The search filters used by the directory, one class per criterion. */
     public static function filters(): array
     {
         return [new NameFilter(), new UniversityFilter(), new DepartmentFilter(), new CourseFilter(), new ExpertiseFilter(), new InterestFilter()];

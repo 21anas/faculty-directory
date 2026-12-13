@@ -1,6 +1,6 @@
 <?php
 /**
- * Front controller: every request enters the application here.
+ * Single entry point: every request enters the application here.
  */
 declare(strict_types=1);
 

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="880" viewBox="0 0 900 880" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A63"/></marker></defs>
+<rect width="900" height="880" fill="white"/>
+<rect x="10" y="10" width="340" height="30" fill="#1F3A63"/>
+<text x="180.0" y="25" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="white">Administrator</text>
+<rect x="10" y="10" width="340" height="860" fill="none" stroke="#1F3A63" stroke-width="1.4"/>
+<rect x="350" y="10" width="540" height="30" fill="#1F3A63"/>
+<text x="620.0" y="25" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="white">System</text>
+<rect x="350" y="10" width="540" height="860" fill="none" stroke="#1F3A63" stroke-width="1.4"/>
+<circle cx="180" cy="70" r="11" fill="#111"/>
+<polyline points="180,81 180,102" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="70.0" y="102.0" width="220" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="180" y="122" text-anchor="middle" dominant-baseline="central" font-size="14">Open the add faculty form</text>
+<polyline points="180,142 180,180 526,180" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<polygon points="540,166 554,180 540,194 526,180" fill="#FFF6D9" stroke="#8A6D1F" stroke-width="1.4"/>
+<polyline points="554,180 685.0,180" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="562" y="172" text-anchor="start" font-size="13" font-style="italic" fill="#333">[not signed in]</text>
+<rect x="685.0" y="160.0" width="170" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="770" y="180" text-anchor="middle" dominant-baseline="central" font-size="14">Redirect to sign-in</text>
+<polyline points="770,200 770,226" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="770" cy="240" r="13" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="770" cy="240" r="8" fill="#111"/>
+<polyline points="540,194 540,250" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="532" y="226" text-anchor="end" font-size="13" font-style="italic" fill="#333">[signed in]</text>
+<rect x="415.0" y="250.0" width="250" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="540" y="270" text-anchor="middle" dominant-baseline="central" font-size="14">Show the form</text>
+<polyline points="540,290 540,315 180,315 180,346" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<polygon points="180,346 194,360 180,374 166,360" fill="#FFF6D9" stroke="#8A6D1F" stroke-width="1.4"/>
+<polyline points="180,374 180,401" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="70.0" y="394.0" width="220" height="76" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="180" y="414" text-anchor="middle" dominant-baseline="central" font-size="14">Enter details, department,</text>
+<text x="180" y="432" text-anchor="middle" dominant-baseline="central" font-size="14">courses, expertise</text>
+<text x="180" y="450" text-anchor="middle" dominant-baseline="central" font-size="14">and interests</text>
+<polyline points="180,463 180,493" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="70.0" y="493.0" width="220" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="180" y="513" text-anchor="middle" dominant-baseline="central" font-size="14">Submit</text>
+<polyline points="180,533 180,575 415.0,575" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="415.0" y="555.0" width="250" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="540" y="575" text-anchor="middle" dominant-baseline="central" font-size="14">Validate fields and links</text>
+<polyline points="540,595 540,631" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<polygon points="540,631 554,645 540,659 526,645" fill="#FFF6D9" stroke="#8A6D1F" stroke-width="1.4"/>
+<polyline points="554,645 685.0,645" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="562" y="637" text-anchor="start" font-size="13" font-style="italic" fill="#333">[data invalid]</text>
+<rect x="685.0" y="616.0" width="170" height="58" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="770" y="636" text-anchor="middle" dominant-baseline="central" font-size="14">Show field errors</text>
+<text x="770" y="654" text-anchor="middle" dominant-baseline="central" font-size="14">(nothing saved)</text>
+<polyline points="855.0,645 875,645 875,360 194,360" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="540,659 540,698" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="532" y="682" text-anchor="end" font-size="13" font-style="italic" fill="#333">[data valid]</text>
+<rect x="415.0" y="691.0" width="250" height="58" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="540" y="711" text-anchor="middle" dominant-baseline="central" font-size="14">Save faculty and links</text>
+<text x="540" y="729" text-anchor="middle" dominant-baseline="central" font-size="14">in one transaction</text>
+<polyline points="540,749 540,777" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="415.0" y="777.0" width="250" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="540" y="797" text-anchor="middle" dominant-baseline="central" font-size="14">Show success message</text>
+<polyline points="540,817 540,836" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="540" cy="850" r="13" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="540" cy="850" r="8" fill="#111"/>
+</svg>

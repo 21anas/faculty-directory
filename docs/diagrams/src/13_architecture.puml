@@ -1,25 +1,25 @@
 @startuml
 !include skin.iuml
-title System architecture: four layers, MVC in the presentation layer
+title System architecture: client-server, layered, MVC in the presentation layer
 skinparam nodesep 30
 skinparam ranksep 40
 actor "Browser (visitor / administrator)" as B
 rectangle "1. Presentation layer: MVC" as P {
-  component "public/index.php\n<<Front Controller>>" as FC
+  component "public/index.php\n(single entry point)" as FC
   component "Router" as R
   component "Controllers (C)\nDirectory, Profile, Auth,\nDashboard, Faculty, Catalog x4" as C
   component "Views (V)\nPHP templates,\nHTML + Bootstrap 5" as V
 }
 rectangle "2. Application services" as S {
-  component "DirectoryService\n+ SearchFilter strategies" as DS
+  component "DirectoryService\n+ search filters" as DS
   component "FacultyService" as FS
   component "CatalogService\nLabelService" as CS
   component "AuthService\n+ Session (CSRF)" as AS
 }
 rectangle "3. Data access (M)" as D {
-  component "Repositories\n<<Repository>>" as REP
+  component "Repositories\n(all SQL)" as REP
   component "Models\nFaculty, University, Department,\nCourse, Label, Admin" as M
-  component "Database\n<<Singleton PDO>>" as DBC
+  component "Database\n<<Singleton>>" as DBC
 }
 rectangle "4. Database" as L {
   database "MySQL / MariaDB\n10 tables" as DB

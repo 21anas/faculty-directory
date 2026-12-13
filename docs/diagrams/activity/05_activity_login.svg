@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A63"/></marker></defs>
+<rect width="900" height="640" fill="white"/>
+<rect x="10" y="10" width="340" height="30" fill="#1F3A63"/>
+<text x="180.0" y="25" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="white">Administrator</text>
+<rect x="10" y="10" width="340" height="620" fill="none" stroke="#1F3A63" stroke-width="1.4"/>
+<rect x="350" y="10" width="540" height="30" fill="#1F3A63"/>
+<text x="620.0" y="25" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="white">System</text>
+<rect x="350" y="10" width="540" height="620" fill="none" stroke="#1F3A63" stroke-width="1.4"/>
+<circle cx="180" cy="70" r="11" fill="#111"/>
+<polyline points="180,81 180,104" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<polygon points="180,104 194,118 180,132 166,118" fill="#FFF6D9" stroke="#8A6D1F" stroke-width="1.4"/>
+<polyline points="180,132 180,158" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="70.0" y="151.0" width="220" height="58" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="180" y="171" text-anchor="middle" dominant-baseline="central" font-size="14">Enter username</text>
+<text x="180" y="189" text-anchor="middle" dominant-baseline="central" font-size="14">and password</text>
+<polyline points="180,209 180,235" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="70.0" y="235.0" width="220" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="180" y="255" text-anchor="middle" dominant-baseline="central" font-size="14">Submit</text>
+<polyline points="180,275 180,310 415.0,310" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="415.0" y="290.0" width="250" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="540" y="310" text-anchor="middle" dominant-baseline="central" font-size="14">Check the credentials</text>
+<polyline points="540,330 540,366" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<polygon points="540,366 554,380 540,394 526,380" fill="#FFF6D9" stroke="#8A6D1F" stroke-width="1.4"/>
+<polyline points="554,380 685.0,380" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="562" y="372" text-anchor="start" font-size="13" font-style="italic" fill="#333">[invalid]</text>
+<rect x="685.0" y="351.0" width="170" height="58" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="770" y="371" text-anchor="middle" dominant-baseline="central" font-size="14">Show generic</text>
+<text x="770" y="389" text-anchor="middle" dominant-baseline="central" font-size="14">error message</text>
+<polyline points="855.0,380 875,380 875,118 194,118" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="540,394 540,455" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="532" y="428" text-anchor="end" font-size="13" font-style="italic" fill="#333">[valid]</text>
+<rect x="415.0" y="455.0" width="250" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="540" y="475" text-anchor="middle" dominant-baseline="central" font-size="14">Create a protected session</text>
+<polyline points="540,495 540,525" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="415.0" y="525.0" width="250" height="40" rx="12" fill="#E9EEF6" stroke="#1F3A63" stroke-width="1.4"/>
+<text x="540" y="545" text-anchor="middle" dominant-baseline="central" font-size="14">Show the dashboard</text>
+<polyline points="540,565 540,590" fill="none" stroke="#1F3A63" stroke-width="1.4" marker-end="url(#a)"/>
+<circle cx="540" cy="604" r="13" fill="white" stroke="#111" stroke-width="1.6"/><circle cx="540" cy="604" r="8" fill="#111"/>
+</svg>
