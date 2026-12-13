@@ -1,0 +1,21 @@
+@startuml
+!include skin.iuml
+title Communication diagram: Add faculty
+skinparam linetype polyline
+actor Administrator as A
+rectangle ":FacultyController" as C
+rectangle ":AuthService" as AU
+rectangle ":FacultyService" as FS
+rectangle ":CourseRepository" as CR
+rectangle ":FacultyRepository" as FR
+rectangle ":Session" as S
+database ":MySQL" as DB
+A -right-> C : 1: store(form)
+C -down-> AU : 2: currentAdmin()
+C -right-> FS : 3: create(data)
+FS -down-> CR : 3.1: idsOutsideUniversity(courses, uni)
+FS -right-> FR : 3.2: [valid] save(faculty, links)
+FR -down-> DB : 3.2.1: BEGIN / INSERT / COMMIT
+C -up-> S : 4: flash("success", ...)
+C -left-> A : 5: redirect to faculty list
+@enduml

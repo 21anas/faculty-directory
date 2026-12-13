@@ -1,0 +1,54 @@
+Auth Service (Tests\Unit\AuthService)
+ [x] Valid credentials create session
+ [x] Wrong password and unknown user are rejected
+ [x] Password is stored hashed
+ [x] Logout ends session
+
+Catalog Service (Tests\Unit\CatalogService)
+ [x] Add university and reject duplicate name
+ [x] University with departments cannot be deleted
+ [x] Empty university can be deleted
+ [x] Department with faculty cannot be deleted
+ [x] Department name is unique only within its university
+ [x] Course code rules
+ [x] Course taught by faculty cannot be deleted
+ [x] Labels add rename and delete
+ [x] Label in use cannot be deleted
+
+Directory Service (Tests\Unit\DirectoryService)
+ [x] Browse shows only published profiles
+ [x] Results are sorted by name and paged
+ [x] Search by part of name
+ [x] Filters combine with and
+ [x] Filter by course and interest
+ [x] No results
+ [x] Invalid criteria give guidance
+ [x] Department from another university is rejected
+ [x] Profile has links and hides unpublished
+
+Faculty Service (Tests\Unit\FacultyService)
+ [x] Create saves record and links
+ [x] Missing required fields save nothing
+ [x] Invalid email is rejected
+ [x] Course from another university is rejected
+ [x] Unknown department is rejected
+ [x] Update replaces links
+ [x] Update of missing record is not found
+ [x] Delete removes record and junction rows
+ [x] Delete of missing record is not found
+ [x] Save is one transaction
+
+Search Strategy (Tests\Unit\SearchStrategy)
+ [x] Criteria ignores non numeric ids
+ [x] Filter applies only when its criterion is set
+ [x] Name filter escapes wildcards
+ [x] Course filter uses bound parameter
+ [x] Query string for pagination
+
+Validator (Tests\Unit\Validator)
+ [x] Required field missing is reported
+ [x] Invalid email is reported
+ [x] Empty email is allowed
+ [x] Max length
+ [x] First error per field is kept
+

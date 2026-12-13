@@ -1,0 +1,30 @@
+@startuml
+!include skin.iuml
+title Design pattern: Strategy (search filters)
+hide empty members
+interface SearchFilter <<strategy>> {
+  + appliesTo(criteria) : bool
+  + condition(criteria) : [sql, params]
+}
+class NameFilter
+class UniversityFilter
+class DepartmentFilter
+class CourseFilter
+class ExpertiseFilter
+class InterestFilter
+class FacultyRepository <<context>> {
+  + search(criteria, filters, pageSize)
+}
+class SearchCriteria {
+  + name / universityId / departmentId
+  + courseId / expertiseId / interestId / page
+}
+SearchFilter <|.. NameFilter
+SearchFilter <|.. UniversityFilter
+SearchFilter <|.. DepartmentFilter
+SearchFilter <|.. CourseFilter
+SearchFilter <|.. ExpertiseFilter
+SearchFilter <|.. InterestFilter
+FacultyRepository o--> "0..*" SearchFilter : combines with AND
+FacultyRepository ..> SearchCriteria
+@enduml

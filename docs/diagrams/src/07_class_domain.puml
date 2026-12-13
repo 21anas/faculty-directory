@@ -1,0 +1,49 @@
+@startuml
+!include skin.iuml
+hide circle
+class University {
+  - universityId : int
+  - name : String
+}
+class Department {
+  - departmentId : int
+  - name : String
+}
+class Course {
+  - courseId : int
+  - courseCode : String
+  - name : String
+  + label() : String
+}
+class Faculty {
+  - facultyId : int
+  - name : String
+  - title : String
+  - email : String
+  - biography : String
+  - published : boolean
+  + initials() : String
+}
+abstract class Label {
+  - id : int
+  - name : String
+}
+class ExpertiseArea
+class ProfessionalInterest
+class Admin {
+  - adminId : int
+  - username : String
+  - passwordHash : String
+  - fullName : String
+  + verifyPassword(password) : boolean
+}
+University "1" -- "*" Department : has >
+University "1" -- "*" Course : offers >
+Department "1" -- "*" Faculty : employs >
+Faculty "*" -- "*" Course : teaches >
+Faculty "*" -- "*" ExpertiseArea : has expertise in >
+Faculty "*" -- "*" ProfessionalInterest : has interest in >
+Label <|-- ExpertiseArea
+Label <|-- ProfessionalInterest
+Admin ..> Faculty : maintains >
+@enduml

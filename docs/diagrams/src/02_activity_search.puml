@@ -1,0 +1,20 @@
+@startuml
+!include skin.iuml
+|Visitor|
+start
+repeat
+  :Enter name and / or choose filters\n(university, department, course,\nexpertise, interest);
+  :Submit search;
+|System|
+  :Validate criteria;
+backward :Show guidance next to the field;
+repeat while ([criteria invalid]) is (yes) not (criteria valid)
+:Combine active filters with AND\n(one SearchFilter strategy each);
+:Query published profiles\nsorted by name, 10 per page;
+if ([matches found]) then (yes)
+  :Show result cards\nand page links;
+else (no matches)
+  :Show no-results message;
+endif
+stop
+@enduml

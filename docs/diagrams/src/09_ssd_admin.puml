@@ -1,0 +1,48 @@
+@startuml
+!include skin.iuml
+title System sequence diagram: administrator
+actor Administrator as A
+participant ":Faculty Directory\n<<system>>" as S
+A -> S : login(username, password)
+alt valid credentials
+  S --> A : session created, dashboard
+else
+  S --> A : generic error message
+end
+A -> S : addFaculty(details, links)
+alt valid details
+  S --> A : success message
+else
+  S --> A : field errors, nothing saved
+end
+A -> S : updateFaculty(id, details, links)
+alt record exists and details valid
+  S --> A : success message
+else invalid details
+  S --> A : field errors
+else record missing
+  S --> A : not-found message
+end
+A -> S : deleteFaculty(id)
+S --> A : confirmation request
+A -> S : confirmDelete(id)
+alt record found
+  S --> A : deleted message
+else
+  S --> A : not-found message
+end
+A -> S : saveUniversity / saveDepartment / saveCourse / saveLabel(data)
+alt valid and unique
+  S --> A : success message
+else
+  S --> A : field errors
+end
+A -> S : deleteUniversity / deleteDepartment / deleteCourse / deleteLabel(id)
+alt not in use
+  S --> A : deleted message
+else still linked to records
+  S --> A : "Not deleted" message
+end
+A -> S : logout()
+S --> A : session ended
+@enduml

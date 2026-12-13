@@ -1,0 +1,36 @@
+@startuml
+!include skin.iuml
+title Sequence diagram: Delete faculty
+autonumber
+actor Administrator as A
+participant ":FacultyController" as C
+participant ":FacultyService" as FS
+participant ":FacultyRepository" as FR
+database ":MySQL" as DB
+A -> C : GET /admin/faculty/delete?id=7
+activate C
+C -> FS : get(7)
+FS -> FR : findById(7)
+FR --> FS : Faculty | null
+alt record missing
+  FS --> C : HttpException(404)
+  C --> A : not-found page
+else found
+  C --> A : confirmation page
+  deactivate C
+  alt administrator cancels
+    A -> A : back to list (nothing changes)
+  else administrator confirms
+    A -> C : POST /admin/faculty/delete?id=7 (_csrf)
+    activate C
+    C -> FS : delete(7)
+    FS -> FR : delete(7)
+    FR -> DB : DELETE FROM faculty WHERE faculty_id = ?
+    note right of DB : ON DELETE CASCADE removes\nfaculty_course, faculty_expertise,\nfaculty_interest rows
+    DB --> FR : 1 row
+    FS --> C : name
+    C --> A : redirect + "were deleted" message
+    deactivate C
+  end
+end
+@enduml

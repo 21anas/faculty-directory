@@ -1,0 +1,54 @@
+@startuml
+!include skin.iuml
+title Sequence diagram: Add faculty (implemented classes)
+autonumber
+actor Administrator as A
+participant ":index.php\n<<front controller>>" as FC
+participant ":Router" as R
+participant ":FacultyController" as C
+participant ":AuthService" as AU
+participant ":FacultyService" as FS
+participant ":CourseRepository" as CR
+participant ":FacultyRepository" as FR
+database ":MySQL" as DB
+participant ":View" as V
+A -> FC : POST /admin/faculty/create (form, _csrf)
+activate FC
+FC -> R : dispatch("POST", uri)
+activate R
+R -> C : store()
+activate C
+C -> AU : currentAdmin()
+AU --> C : admin | null
+alt not signed in or CSRF invalid
+  C --> A : redirect to sign-in / 403 page
+else authorized
+  C -> FS : create(data)
+  activate FS
+  FS -> FS : validate fields
+  FS -> CR : idsOutsideUniversity(courseIds, universityId)
+  CR -> DB : SELECT ... (prepared)
+  DB --> CR : rows
+  CR --> FS : outside ids
+  alt data invalid
+    FS --> C : ValidationException(errors)
+    C -> V : render("admin/faculty/form", errors)
+    V --> A : form with field errors (422)
+  else data valid
+    FS -> FR : save(faculty, courses, expertise, interests)
+    activate FR
+    FR -> DB : BEGIN
+    FR -> DB : INSERT faculty
+    FR -> DB : INSERT junction rows
+    FR -> DB : COMMIT
+    FR --> FS : facultyId
+    deactivate FR
+    FS --> C : facultyId
+    deactivate FS
+    C --> A : redirect to list + success message
+  end
+end
+deactivate C
+deactivate R
+deactivate FC
+@enduml

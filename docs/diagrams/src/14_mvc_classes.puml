@@ -1,0 +1,164 @@
+@startuml
+!include skin.iuml
+title Implementation class diagram (MVC)
+hide empty members
+left to right direction
+skinparam nodesep 20
+skinparam ranksep 50
+package Core {
+  class Router {
+    - routes : array
+    + get(path, controller, action)
+    + post(path, controller, action)
+    + dispatch(method, uri)
+  }
+  abstract class Controller {
+    # render(template, data)
+    # redirect(path, query)
+    # requireAdmin() : array
+    # intParam(key) : int
+  }
+  class View {
+    + render(template, data, layout)
+  }
+  class Session {
+    + {static} flash(type, message)
+    + {static} csrfToken() : string
+    + {static} checkCsrf(token) : bool
+  }
+  class Validator {
+    + required(..) : Validator
+    + email(..) : Validator
+    + fails() : bool
+    + errors() : array
+  }
+  class "Database\n<<Singleton>>" as Database {
+    - {static} instance : PDO
+    + {static} connection() : PDO
+  }
+}
+package "Controllers (C)" {
+  class DirectoryController {
+    + index()
+  }
+  class ProfileController {
+    + show()
+  }
+  class AuthController {
+    + loginForm()
+    + login()
+    + logout()
+  }
+  class DashboardController {
+    + index()
+  }
+  class FacultyController {
+    + index()
+    + create()
+    + store()
+    + edit()
+    + update()
+    + confirmDelete()
+    + destroy()
+  }
+  abstract class "CatalogController\n<<Template Method>>" as CatalogController {
+    + index()
+    + store()
+    + update()
+    + destroy()
+    # {abstract} fields() : array
+    # {abstract} persist(id, data) : int
+    # {abstract} remove(id) : string
+  }
+  class UniversityController
+  class DepartmentController
+  class CourseController
+  class LabelController
+}
+package "Services" {
+  class DirectoryService {
+    + search(criteria) : SearchResult
+    + getProfile(id) : Faculty
+    + filterOptions() : array
+  }
+  class FacultyService {
+    + list(name) : array
+    + get(id) : Faculty
+    + create(data) : int
+    + update(id, data)
+    + delete(id) : string
+  }
+  class CatalogService
+  class LabelService
+  class AuthService {
+    + login(user, pass) : bool
+    + logout()
+    + currentAdmin() : array
+  }
+}
+package "Repositories (M: data access)" {
+  abstract class Repository {
+    # db : PDO
+  }
+  class FacultyRepository {
+    + search(criteria, filters, size) : SearchResult
+    + findById(id) : Faculty
+    + save(faculty, courses, expertise, interests) : int
+    + delete(id) : bool
+  }
+  class UniversityRepository
+  class DepartmentRepository
+  class CourseRepository
+  class LabelRepository
+  class AdminRepository
+}
+package "Models (M)" {
+  class Faculty
+  class University
+  class Department
+  class Course
+  class Admin
+}
+package "Views (V)" {
+  class "directory/index.php" as v1
+  class "profile/show.php" as v2
+  class "admin/faculty/form.php" as v3
+  class "layouts/main.php" as v4
+}
+Controller <|-- DirectoryController
+Controller <|-- ProfileController
+Controller <|-- AuthController
+Controller <|-- DashboardController
+Controller <|-- FacultyController
+Controller <|-- CatalogController
+CatalogController <|-- UniversityController
+CatalogController <|-- DepartmentController
+CatalogController <|-- CourseController
+CatalogController <|-- LabelController
+Router ..> Controller : dispatches
+Controller ..> View : uses
+DirectoryController ..> DirectoryService
+ProfileController ..> DirectoryService
+AuthController ..> AuthService
+FacultyController ..> FacultyService
+UniversityController ..> CatalogService
+LabelController ..> LabelService
+DirectoryService ..> FacultyRepository
+FacultyService ..> FacultyRepository
+FacultyService ..> Validator
+CatalogService ..> UniversityRepository
+CatalogService ..> DepartmentRepository
+CatalogService ..> CourseRepository
+LabelService ..> LabelRepository
+AuthService ..> AdminRepository
+AuthService ..> Session
+Repository <|-- FacultyRepository
+Repository <|-- UniversityRepository
+Repository <|-- DepartmentRepository
+Repository <|-- CourseRepository
+Repository <|-- LabelRepository
+Repository <|-- AdminRepository
+Repository ..> Database
+FacultyRepository ..> Faculty : creates
+View ..> v4
+@enduml

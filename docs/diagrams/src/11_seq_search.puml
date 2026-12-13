@@ -1,0 +1,44 @@
+@startuml
+!include skin.iuml
+title Sequence diagram: Search / filter faculty
+autonumber
+actor "Public user" as U
+participant ":DirectoryController" as C
+participant ":SearchCriteria" as SC
+participant ":DirectoryService" as DS
+participant ":FacultyRepository" as FR
+participant "filter:SearchFilter\n<<strategy>>" as F
+database ":MySQL" as DB
+participant ":View" as V
+U -> C : GET /?q=..&university=..&expertise=..
+activate C
+C -> SC ** : fromQuery($_GET)
+C -> DS : search(criteria)
+activate DS
+DS -> DS : validate(criteria)
+alt invalid criteria
+  DS --> C : ValidationException(errors)
+  C -> V : render(guidance)
+  V --> U : page with guidance
+else valid
+  DS -> FR : search(criteria, filters, pageSize)
+  activate FR
+  loop for each of the 6 filters
+    FR -> F : appliesTo(criteria)
+    opt applies
+      FR -> F : condition(criteria)
+      F --> FR : SQL condition + parameters
+    end
+  end
+  FR -> DB : SELECT COUNT(*) ... WHERE c1 AND c2 ...
+  FR -> DB : SELECT ... ORDER BY name LIMIT 10 OFFSET n
+  DB --> FR : rows
+  FR --> DS : SearchResult(items, total, page)
+  deactivate FR
+  DS --> C : SearchResult
+  deactivate DS
+  C -> V : render("directory/index", result)
+  V --> U : result cards or no-results message
+end
+deactivate C
+@enduml

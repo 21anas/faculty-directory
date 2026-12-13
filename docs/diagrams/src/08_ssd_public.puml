@@ -1,0 +1,24 @@
+@startuml
+!include skin.iuml
+title System sequence diagram: public user
+actor "Public user" as V
+participant ":Faculty Directory\n<<system>>" as S
+V -> S : browse()
+S --> V : published profiles, page 1
+V -> S : search(criteria)
+alt criteria valid
+  alt matches found
+    S --> V : matching profiles (sorted, paged)
+  else no matches
+    S --> V : no-results message
+  end
+else criteria invalid
+  S --> V : validation guidance
+end
+V -> S : viewProfile(facultyId)
+alt profile published
+  S --> V : profile with courses, expertise, interests
+else unknown or unpublished
+  S --> V : not-found message
+end
+@enduml

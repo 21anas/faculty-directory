@@ -1,0 +1,49 @@
+@startuml
+!include skin.iuml
+title Object diagram: Dr. Laila Hassan's profile at run time
+object "nvu : University" as nvu {
+  universityId = 1
+  name = "Nile Valley University"
+}
+object "cs : Department" as cs {
+  departmentId = 1
+  name = "Computer Science"
+}
+object "laila : Faculty" as laila {
+  facultyId = 1
+  name = "Dr. Laila Hassan"
+  title = "Professor"
+  email = "laila.hassan@nvu.example.edu"
+  published = true
+}
+object "cs450 : Course" as c1 {
+  courseCode = "CS450"
+  name = "Machine Learning"
+}
+object "ma201 : Course" as c2 {
+  courseCode = "MA201"
+  name = "Linear Algebra"
+}
+object "ml : ExpertiseArea" as e1 {
+  name = "Machine Learning"
+}
+object "cv : ExpertiseArea" as e2 {
+  name = "Computer Vision"
+}
+object "hai : ProfessionalInterest" as i1 {
+  name = "Healthcare AI"
+}
+object "oss : ProfessionalInterest" as i2 {
+  name = "Open Source"
+}
+nvu -- cs : has
+nvu -- c1 : offers
+nvu -- c2 : offers
+cs -- laila : employs
+laila -- c1 : teaches
+laila -- c2 : teaches
+laila -- e1
+laila -- e2
+laila -- i1
+laila -- i2
+@enduml

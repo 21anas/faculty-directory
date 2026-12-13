@@ -1,0 +1,16 @@
+@startuml
+!include skin.iuml
+title State machine diagram: faculty record
+[*] --> Hidden : add (published off)
+[*] --> Published : add (published on)
+Hidden --> Published : update [published = on]
+Published --> Hidden : update [published = off]
+Hidden --> Hidden : update details
+Published --> Published : update details
+Hidden --> Deleted : delete [confirmed]
+Published --> Deleted : delete [confirmed]
+Deleted --> [*]
+Published : visible in public search\nand profile page
+Hidden : visible to administrators only
+Deleted : row and junction rows removed
+@enduml

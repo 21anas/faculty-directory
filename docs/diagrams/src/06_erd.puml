@@ -1,0 +1,75 @@
+@startuml
+!include skin.iuml
+hide circle
+skinparam linetype ortho
+entity "admin" as admin {
+  * admin_id : INT <<PK>>
+  --
+  * username : VARCHAR(50) <<UNIQUE>>
+  * password_hash : VARCHAR(255)
+  * full_name : VARCHAR(150)
+  * created_at : TIMESTAMP
+}
+entity "university" as university {
+  * university_id : INT <<PK>>
+  --
+  * name : VARCHAR(150) <<UNIQUE>>
+}
+entity "department" as department {
+  * department_id : INT <<PK>>
+  --
+  * university_id : INT <<FK>>
+  * name : VARCHAR(150)
+  UNIQUE (university_id, name)
+}
+entity "course" as course {
+  * course_id : INT <<PK>>
+  --
+  * university_id : INT <<FK>>
+  * course_code : VARCHAR(20)
+  * name : VARCHAR(150)
+  UNIQUE (university_id, course_code)
+}
+entity "faculty" as faculty {
+  * faculty_id : INT <<PK>>
+  --
+  * department_id : INT <<FK>>
+  * name : VARCHAR(150) <<INDEX>>
+  title : VARCHAR(80)
+  email : VARCHAR(150)
+  biography : TEXT
+  * published : BOOLEAN <<INDEX>>
+  * updated_at : TIMESTAMP
+}
+entity "faculty_course" as fc {
+  * faculty_id : INT <<PK, FK>>
+  * course_id : INT <<PK, FK>>
+}
+entity "expertise_area" as ea {
+  * expertise_id : INT <<PK>>
+  --
+  * name : VARCHAR(100) <<UNIQUE>>
+}
+entity "faculty_expertise" as fe {
+  * faculty_id : INT <<PK, FK>>
+  * expertise_id : INT <<PK, FK>>
+}
+entity "professional_interest" as pi {
+  * interest_id : INT <<PK>>
+  --
+  * name : VARCHAR(100) <<UNIQUE>>
+}
+entity "faculty_interest" as fi {
+  * faculty_id : INT <<PK, FK>>
+  * interest_id : INT <<PK, FK>>
+}
+university ||--o{ department : "has\n(RESTRICT)"
+university ||--o{ course : "offers\n(RESTRICT)"
+department ||--o{ faculty : "employs\n(RESTRICT)"
+faculty ||--o{ fc : "(CASCADE)"
+course ||--o{ fc
+faculty ||--o{ fe : "(CASCADE)"
+ea ||--o{ fe
+faculty ||--o{ fi : "(CASCADE)"
+pi ||--o{ fi
+@enduml
