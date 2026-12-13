@@ -43,7 +43,7 @@ Faculty Service (Tests\Unit\FacultyService)
  [x] Delete of missing record is not found
  [x] Save is one transaction
 
-Search Strategy (Tests\Unit\SearchStrategy)
+Search Filter (Tests\Unit\SearchFilter)
  [x] Criteria ignores non numeric ids
  [x] Filter applies only when its criterion is set
  [x] Name filter escapes wildcards

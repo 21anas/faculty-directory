@@ -9,8 +9,8 @@ use App\Search\SearchCriteria;
 use App\Search\UniversityFilter;
 use PHPUnit\Framework\TestCase;
 
-/** Strategy pattern: each filter decides alone whether it applies and what SQL it adds. */
-final class SearchStrategyTest extends TestCase
+/** Each filter class decides alone whether it applies and what SQL it adds (polymorphism). */
+final class SearchFilterTest extends TestCase
 {
     public function testCriteriaIgnoresNonNumericIds(): void
     {
