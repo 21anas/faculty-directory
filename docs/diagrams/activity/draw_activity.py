@@ -1,6 +1,6 @@
 """
 Draws the four activity diagrams (swimlanes, decision and merge nodes, guards)
-in the notation of Lecture 4, as SVG, then converts them to PNG with Chrome.
+in standard UML activity notation, as SVG, then converts them to PNG with Chrome.
 Usage: python3 draw_activity.py <out_dir>
 """
 import asyncio

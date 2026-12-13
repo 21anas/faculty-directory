@@ -7,7 +7,7 @@ use App\Core\Database;
 use App\Models\Faculty;
 use Tests\DatabaseTestCase;
 
-/** Checks the three design patterns of Lecture 9 that the code applies. */
+/** Checks the three design patterns that the code applies. */
 final class DesignPatternsTest extends DatabaseTestCase
 {
     public function testSingletonReturnsTheSameConnection(): void

@@ -1,0 +1,164 @@
+"""Films the 28 test cases frame by frame (smooth 30 fps) with an animated cursor."""
+import asyncio, io, json, os, sys, types
+from pathlib import Path
+from PIL import Image
+sys.argv = [sys.argv[0], "http://127.0.0.1:8080", "/tmp/filmrun"]
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
+import run_test_cases as rtc
+from playwright.async_api import async_playwright
+
+FR = Path("video-frames"); FR.mkdir(parents=True, exist_ok=True)
+for f in FR.glob("*.jpg"): f.unlink()
+W, H = 1920, 1080
+state = {"n": 0, "last": None, "cur": (640, 360), "page": None}
+BG = Image.new("RGB", (W, H), (31, 58, 99))
+
+CURSOR_JS = """([x,y,s]) => { let c=document.getElementById('__cur'); if(!c){ c=document.createElement('div'); c.id='__cur';
+c.style.cssText='position:fixed;left:0;top:0;width:28px;height:28px;z-index:100000;pointer-events:none;will-change:transform';
+c.innerHTML='<svg width=28 height=28 viewBox=\"0 0 24 24\"><path d=\"M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.6L4 20z\" fill=\"#1B2230\" stroke=\"#fff\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg>'
++'<div id=__ring style=\"position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid #F2B33D;opacity:0\"></div>';
+document.documentElement.appendChild(c);} c.style.transform='translate('+x+'px,'+y+'px)';
+const r=document.getElementById('__ring'); r.style.opacity=s>0?String(1-s):'0'; r.style.transform='scale('+(1+s*1.6)+')'; }"""
+
+def save(img):
+    state["n"] += 1
+    p = FR / f"{state['n']:06d}.jpg"
+    img.save(p, quality=92)
+    state["last"] = p
+
+def hold(frames):
+    for _ in range(int(frames)):
+        state["n"] += 1
+        p = FR / f"{state['n']:06d}.jpg"
+        os.link(state["last"], p)
+
+async def shot(ring=0.0):
+    pg = state["page"]
+    x, y = state["cur"]
+    try:
+        await pg.evaluate(CURSOR_JS, [x, y, ring])
+    except Exception:
+        pass
+    b = await pg.screenshot(type="jpeg", quality=92)
+    img = Image.open(io.BytesIO(b)).convert("RGB")
+    if img.size != (W, H):  # phone viewport: center it in a phone frame on the brand background
+        canvas = BG.copy()
+        h = H - 80; w = int(img.width * h / img.height)
+        img = img.resize((w, h), Image.LANCZOS)
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(canvas)
+        x0 = (W - w) // 2; y0 = 40
+        d.rounded_rectangle((x0 - 14, y0 - 14, x0 + w + 14, y0 + h + 14), 36, fill=(27, 34, 48))
+        canvas.paste(img, (x0, y0))
+        img = canvas
+    return img
+
+async def capture(n=1, ring=0.0):
+    img = await shot(ring)
+    save(img)
+    hold(n - 1)
+    return img
+
+async def crossfade(prev, frames=8):
+    new = await shot()
+    if prev is not None and Image.open(prev).size == new.size:
+        a = Image.open(prev).convert("RGB")
+        for i in range(1, frames):
+            save(Image.blend(a, new, i / frames))
+    save(new)
+
+def ease(t): return t * t * (3 - 2 * t)
+
+async def move_to(sel):
+    pg = state["page"]
+    loc = pg.locator(sel).first
+    await loc.scroll_into_view_if_needed()
+    box = await loc.bounding_box()
+    if not box: return
+    tx, ty = box["x"] + min(box["width"] / 2, 60), box["y"] + box["height"] / 2
+    sx, sy = state["cur"]
+    dist = ((tx - sx) ** 2 + (ty - sy) ** 2) ** 0.5
+    steps = max(8, min(22, int(dist / 40)))
+    for i in range(1, steps + 1):
+        t = ease(i / steps)
+        state["cur"] = (sx + (tx - sx) * t, sy + (ty - sy) * t)
+        await capture()
+
+async def pulse():
+    for s in (0.15, 0.35, 0.55, 0.8):
+        await capture(ring=s)
+
+class FilmPage:
+    def __init__(self, page): self._p = page
+    def __getattr__(self, k): return getattr(self._p, k)
+    async def _nav_after(self, before_url, prev):
+        try: await self._p.wait_for_load_state("networkidle")
+        except Exception: pass
+        if self._p.url != before_url: await crossfade(prev)
+        else: await capture(3)
+    async def click(self, sel, **kw):
+        await move_to(sel); await pulse()
+        before, prev = self._p.url, state["last"]
+        await self._p.click(sel, **kw)
+        await self._nav_after(before, prev)
+    async def fill(self, sel, value, **kw):
+        await move_to(sel); await pulse()
+        step = max(1, len(value) // 24)
+        for i in range(step, len(value) + 1, step):
+            await self._p.fill(sel, value[:i]); await capture(2)
+        await self._p.fill(sel, value, **kw); await capture(4)
+    async def select_option(self, sel, *a, **kw):
+        await move_to(sel); await pulse()
+        r = await self._p.select_option(sel, *a, **kw); await capture(10); return r
+    async def uncheck(self, sel, **kw):
+        await move_to(sel); await pulse()
+        await self._p.uncheck(sel, **kw); await capture(8)
+    async def goto(self, url, **kw):
+        before, prev = self._p.url, state["last"]
+        r = await self._p.goto(url, **kw)
+        await self._nav_after(before, prev); return r
+    async def set_viewport_size(self, size):
+        prev = state["last"]
+        await self._p.set_viewport_size(size)
+        await asyncio.sleep(0.3); await capture(1); hold(10)
+    @property
+    def mouse(self):
+        page = self._p
+        class M:
+            async def wheel(_, dx, dy):
+                for i in range(18):
+                    await page.evaluate("d => window.scrollBy(0, d)", dy / 18); await capture()
+                hold(10)
+            def __getattr__(_, k): return getattr(page.mouse, k)
+        return M()
+
+class FakeAsyncio(types.SimpleNamespace):
+    pass
+fa = FakeAsyncio(**{k: getattr(asyncio, k) for k in dir(asyncio) if not k.startswith("__")})
+async def film_sleep(s): hold(round(s * 30))
+fa.sleep = film_sleep
+rtc.asyncio = fa
+
+class FilmRunner(rtc.Runner):
+    async def caption(self, step="", status=""):
+        await super().caption(step, status)
+        await capture(1); hold(18 if not status else 40)
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(channel="chrome")
+        ctx = await browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
+        await ctx.add_init_script(rtc.CAPTION_SCRIPT.replace("font:500 15px/1.4", "font:500 17px/1.4").replace("rgba(20,24,32,.92)", "rgba(21,42,74,.95)"))
+        page = await ctx.new_page()
+        state["page"] = page
+        fp = FilmPage(page)
+        runner = FilmRunner(fp)
+        await page.goto(rtc.BASE + "/"); await page.wait_for_load_state("networkidle")
+        await capture(15)
+        for tc_id, title, fn in rtc.CASES:
+            await runner.run(tc_id, title, fn)
+        await ctx.close(); await browser.close()
+    json.dump(rtc.results, open("video-frames/results.json", "w"), indent=2)
+    print(sum(r["status"] == "PASS" for r in rtc.results), "/", len(rtc.results), "passed; frames", state["n"])
+
+asyncio.run(main())

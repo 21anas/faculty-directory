@@ -34,7 +34,7 @@ public/index.php (single entry point) -> Router -> Controllers -> Services -> Re
                                                     Views (PHP + Bootstrap templates)
 ```
 
-Architectural styles: client-server, layered (four layers), MVC. Design patterns (Lecture 9): Singleton (database connection), Immutable (readonly model classes), Delegation (services delegate to repositories).
+Architectural styles: client-server, layered (four layers), MVC. Design patterns: Singleton (database connection), Immutable (readonly model classes), Delegation (services delegate to repositories).
 
 ## Run it on XAMPP
 

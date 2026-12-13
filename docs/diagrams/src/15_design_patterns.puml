@@ -1,6 +1,6 @@
 @startuml
 !include skin.iuml
-title Design patterns applied (Lecture 9)
+title Design patterns applied
 hide empty members
 package "Singleton (creational)" {
   class Database {
