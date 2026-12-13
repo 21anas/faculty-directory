@@ -1,0 +1,5 @@
+# When the project folder itself is opened (e.g. http://localhost/faculty-directory/),
+# forward to the public folder. Only public/ is meant to be served.
+RewriteEngine On
+RewriteRule ^$ public/ [L]
+RewriteRule ^((?!public/).*)$ public/$1 [L,NC]
