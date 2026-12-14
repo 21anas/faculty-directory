@@ -1,4 +1,4 @@
-"""Adds the camera zoom and the caption bar to the frames filmed by film_test_cases.py."""
+"""Caption drawing helpers (and an optional zoom pass) for the filmed test cases."""
 import json, os
 from PIL import Image, ImageDraw, ImageFont
 W,H=1920,1080
@@ -15,7 +15,7 @@ f_title=ImageFont.truetype(ttf('inter-latin-600-normal'),30)
 f_step=ImageFont.truetype(ttf('inter-latin-400-normal'),26)
 f_id=ImageFont.truetype(ttf('inter-latin-700-normal'),24)
 f_st=ImageFont.truetype(ttf('inter-latin-700-normal'),24)
-SRC='video-frames'; OUT='video-final'; os.makedirs(OUT,exist_ok=True)
+SRC='video-frames'; OUT='video-zoom'; os.makedirs(OUT,exist_ok=True)
 files=sorted(f for f in os.listdir(SRC) if f.endswith('.jpg'))
 assert len(files)==len(LOG),(len(files),len(LOG))
 # camera: target zoom 1.35 while active, else 1.0; smooth
@@ -40,23 +40,25 @@ def caption(img,c):
         d.text((x0+152+tw+20,(y0+y1)/2),'· '+step,font=f_step,fill=(190,204,226),anchor='lm')
     d.rounded_rectangle((x1-24-sw,y0+18,x1-24,y1-18),19,fill=col+(255,))
     d.text((x1-24-sw/2,(y0+y1)/2),st,font=f_st,fill=(255,255,255),anchor='mm')
-for i,(fn,L) in enumerate(zip(files,LOG)):
-    src=os.path.realpath(os.path.join(SRC,fn))
-    tz=1.0 if L['m'] else (1.32 if L['act'] else 1.0)
-    z+= (tz-z)*0.06
-    px,py=L['c'][0]*1.5,L['c'][1]*1.5
-    tx=px if tz>1 else W/2; ty=py if tz>1 else H/2
-    cx+=(tx-cx)*0.08; cy+=(ty-cy)*0.08
-    key=(src,round(z,3),round(cx),round(cy),json.dumps(L['cap']))
-    out=os.path.join(OUT,fn)
-    if key==prev_src:
-        os.link(prev_out,out); continue
-    img=Image.open(src).convert('RGB')
-    if z>1.001:
-        cw,ch=W/z,H/z
-        l=min(max(cx-cw/2,0),W-cw); t=min(max(cy-ch/2,0),H-ch)
-        img=img.resize((W,H),Image.BICUBIC,box=(l,t,l+cw,t+ch))
-    caption(img,L['cap'])
-    img.save(out,quality=92)
-    prev_src=key; prev_out=out
-print('done',len(files))
+if __name__=='__main__':
+    for i,(fn,L) in enumerate(zip(files,LOG)):
+        src=os.path.realpath(os.path.join(SRC,fn))
+        tz=1.0 if L['m'] else (1.32 if L['act'] else 1.0)
+        z+= (tz-z)*0.06
+        px,py=L['c'][0]*1.5,L['c'][1]*1.5
+        tx=px if tz>1 else W/2; ty=py if tz>1 else H/2
+        cx+=(tx-cx)*0.08; cy+=(ty-cy)*0.08
+        key=(src,round(z,3),round(cx),round(cy),json.dumps(L['cap']))
+        out=os.path.join(OUT,fn)
+        if key==prev_src:
+            os.link(prev_out,out); continue
+        img=Image.open(src).convert('RGB')
+        if z>1.001:
+            cw,ch=W/z,H/z
+            l=min(max(cx-cw/2,0),W-cw); t=min(max(cy-ch/2,0),H-ch)
+            img=img.resize((W,H),Image.BICUBIC,box=(l,t,l+cw,t+ch))
+        caption(img,L['cap'])
+        img.save(out,quality=92)
+        prev_src=key; prev_out=out
+    print('done',len(files))
+    
