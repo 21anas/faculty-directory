@@ -62,17 +62,8 @@ async def capture(n=1, ring=0.0):
     hold(n - 1)
     return img
 
-async def crossfade(prev, frames=14):
-    state["act"] = 0
-    new = await shot()
-    if prev is not None and Image.open(prev).size == new.size:
-        a = Image.open(prev).convert("RGB")
-        if sum(abs(x - y) for x, y in zip(a.resize((64, 36)).convert("L").getdata(), new.resize((64, 36)).convert("L").getdata())) < 300:
-            frames = 1  # nothing really changed
-        for i in range(1, frames):
-            t = i / frames; t = t * t * (3 - 2 * t)
-            save(Image.blend(a, new, t))
-    save(new)
+async def crossfade(prev, frames=0):
+    await capture()  # a plain cut, like a screen recording
 
 def ease(t): return t * t * (3 - 2 * t)
 
@@ -123,12 +114,7 @@ class FilmPage:
         except Exception: pass
         if self._p.url != before_url:
             same_page = self._p.url.split("?")[0] == before_url.split("?")[0]
-            if same_page and old_y > 40:
-                await self._p.evaluate("v => window.scrollTo(0, v)", old_y)
-                await crossfade(prev); hold(6)
-                await smooth_scroll_to(0)
-            else:
-                await crossfade(prev)
+            await crossfade(prev)
         else:
             await crossfade(prev)  # same address but the page changed (errors, toggles)
     async def click(self, sel, **kw):
@@ -149,10 +135,57 @@ class FilmPage:
     async def uncheck(self, sel, **kw):
         await move_to(sel); await pulse()
         await self._p.uncheck(sel, **kw); await capture(8)
-    async def goto(self, url, **kw):
+    async def _direct(self, url, **kw):
         before, prev = self._p.url, state["last"]
         r = await self._p.goto(url, **kw)
         await self._nav_after(before, prev); return r
+    async def _visible(self, sel):
+        loc = self._p.locator(sel)
+        try: return await loc.count() > 0 and await loc.first.is_visible()
+        except Exception: return False
+    def _path(self):
+        from urllib.parse import urlparse
+        u = urlparse(self._p.url); base = urlparse(rtc.BASE).path.rstrip("/")
+        return (u.path[len(base):] or "/"), u.query
+    async def _home(self):
+        p, q = self._path()
+        if p == "/" and not q: return
+        await self.click('a:text-is("Directory")')
+    async def _admin_faculty(self):
+        if not await self._visible('[data-testid=logout]'): return False
+        p, q = self._path()
+        if p == "/admin/faculty" and not q: return True
+        if not await self._visible('aside a:has-text("Faculty")'):
+            await self.click('a:text-is("Administration")')
+        await self.click('aside a:has-text("Faculty")')
+        return True
+    async def goto(self, url, **kw):
+        from urllib.parse import urlparse, parse_qsl
+        u = urlparse(url); base = urlparse(rtc.BASE).path.rstrip("/")
+        path = u.path[len(base):] or "/"; params = dict(parse_qsl(u.query))
+        try:
+            if path == "/" and not params:
+                await self._home(); return
+            if path == "/" and params:
+                await self._home()
+                if "q" in params:
+                    await self.fill('[data-testid=search-input]', params.pop("q"))
+                    if not params:
+                        await self.click('[data-testid=search-submit]'); return
+                for k, v in params.items():
+                    await self.select_option(f'[data-testid=filter-{k}]', v)
+                await self.click('[data-testid=apply-filters]'); return
+            if path == "/admin/login" and await self._visible('a:text-is("Administrator sign-in")'):
+                await self.click('a:text-is("Administrator sign-in")'); return
+            if path == "/admin/faculty" and not params and await self._admin_faculty(): return
+            if path == "/admin/faculty/create" and await self._admin_faculty():
+                await self.click('[data-testid=add-faculty]'); return
+            if path == "/admin/faculty" and list(params) == ["q"] and await self._admin_faculty():
+                await self.fill('#admin-q', params["q"])
+                await self.click('button:text-is("Filter")'); return
+        except Exception as e:
+            print("natural navigation fell back:", url, type(e).__name__)
+        return await self._direct(url, **kw)
     async def set_viewport_size(self, size):
         prev = state["last"]
         await self._p.set_viewport_size(size)
