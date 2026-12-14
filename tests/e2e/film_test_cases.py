@@ -10,7 +10,8 @@ from playwright.async_api import async_playwright
 FR = Path("video-frames"); FR.mkdir(parents=True, exist_ok=True)
 for f in FR.glob("*.jpg"): f.unlink()
 W, H = 1920, 1080
-state = {"n": 0, "last": None, "cur": (640, 360), "page": None}
+state = {"n": 0, "last": None, "cur": (640, 360), "page": None, "cap": None, "mobile": False}
+LOG = []
 BG = Image.new("RGB", (W, H), (31, 58, 99))
 
 CURSOR_JS = """([x,y,s]) => { let c=document.getElementById('__cur'); if(!c){ c=document.createElement('div'); c.id='__cur';
@@ -25,12 +26,14 @@ def save(img):
     p = FR / f"{state['n']:06d}.jpg"
     img.save(p, quality=92)
     state["last"] = p
+    LOG.append({"c": list(state["cur"]), "cap": state["cap"], "m": state["mobile"], "act": state.get("act", 0)})
 
 def hold(frames):
     for _ in range(int(frames)):
         state["n"] += 1
         p = FR / f"{state['n']:06d}.jpg"
         os.link(state["last"], p)
+        LOG.append(dict(LOG[-1]))
 
 async def shot(ring=0.0):
     pg = state["page"]
@@ -60,6 +63,7 @@ async def capture(n=1, ring=0.0):
     return img
 
 async def crossfade(prev, frames=8):
+    state["act"] = 0
     new = await shot()
     if prev is not None and Image.open(prev).size == new.size:
         a = Image.open(prev).convert("RGB")
@@ -82,6 +86,7 @@ async def move_to(sel):
     for i in range(1, steps + 1):
         t = ease(i / steps)
         state["cur"] = (sx + (tx - sx) * t, sy + (ty - sy) * t)
+        state["act"] = 1
         await capture()
 
 async def pulse():
@@ -120,6 +125,7 @@ class FilmPage:
     async def set_viewport_size(self, size):
         prev = state["last"]
         await self._p.set_viewport_size(size)
+        state["mobile"] = size["width"] < 800
         await asyncio.sleep(0.3); await capture(1); hold(10)
     @property
     def mouse(self):
@@ -142,6 +148,8 @@ rtc.asyncio = fa
 class FilmRunner(rtc.Runner):
     async def caption(self, step="", status=""):
         await super().caption(step, status)
+        state["cap"] = {"id": self.current["id"], "title": self.current["title"], "step": step, "status": status}
+        if status: state["act"] = 0
         await capture(1); hold(18 if not status else 40)
 
 async def main():
@@ -149,6 +157,7 @@ async def main():
         browser = await p.chromium.launch(channel="chrome")
         ctx = await browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5)
         await ctx.add_init_script(rtc.CAPTION_SCRIPT.replace("font:500 15px/1.4", "font:500 17px/1.4").replace("rgba(20,24,32,.92)", "rgba(21,42,74,.95)"))
+        await ctx.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#__tc{display:none!important}';document.head.appendChild(s)})")
         page = await ctx.new_page()
         state["page"] = page
         fp = FilmPage(page)
@@ -158,6 +167,7 @@ async def main():
         for tc_id, title, fn in rtc.CASES:
             await runner.run(tc_id, title, fn)
         await ctx.close(); await browser.close()
+    json.dump(LOG, open("video-frames/log.json", "w"))
     json.dump(rtc.results, open("video-frames/results.json", "w"), indent=2)
     print(sum(r["status"] == "PASS" for r in rtc.results), "/", len(rtc.results), "passed; frames", state["n"])
 
