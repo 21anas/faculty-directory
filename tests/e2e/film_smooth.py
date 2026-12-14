@@ -7,15 +7,16 @@ LOG = json.load(open('video-frames/log.json'))
 SRC = 'video-frames'; OUT = 'video-final'; os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT): os.unlink(os.path.join(OUT, f))
 files = sorted(f for f in os.listdir(SRC) if f.endswith('.jpg'))
-K, CK, T = 15, 8, 3.0
-fade_len = K   # fade frames for cuts, caption fade frames, cut threshold
+K, CK, T = 15, 8, 1e9  # cuts are faded at recording time
+fade_len = K
+FADE_AT = {int(x) for x in os.environ.get('FADE_AT', '').split(',') if x}   # fade frames for cuts, caption fade frames, cut threshold
 
 def small(img):
     return np.asarray(img.convert('L').resize((192, 108), Image.BILINEAR), dtype=np.float32)
 
 def cutdiff(a, b):  # smallest difference allowing a vertical scroll of up to 8 small px
     best = np.abs(a - b).mean()
-    for s in range(1, 9):
+    for s in range(1, 25):
         best = min(best, np.abs(a[s:] - b[:-s]).mean(), np.abs(a[:-s] - b[s:]).mean())
     return best
 
@@ -39,7 +40,7 @@ for i, (fn, L) in enumerate(zip(files, LOG)):
     s = small(base)
     if prev_small is not None and s is not prev_small:
         d = cutdiff(prev_small, s)
-        if d > T:
+        if d > T or i in FADE_AT:
             k = 20 if d > 20 else K
             if fade_left == 0:
                 fadeA, fade_len = shown, k; cuts += 1

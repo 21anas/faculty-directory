@@ -62,23 +62,45 @@ async def capture(n=1, ring=0.0):
     hold(n - 1)
     return img
 
-async def crossfade(prev, frames=8):
+async def crossfade(prev, frames=14):
     state["act"] = 0
     new = await shot()
     if prev is not None and Image.open(prev).size == new.size:
         a = Image.open(prev).convert("RGB")
+        if sum(abs(x - y) for x, y in zip(a.resize((64, 36)).convert("L").getdata(), new.resize((64, 36)).convert("L").getdata())) < 300:
+            frames = 1  # nothing really changed
         for i in range(1, frames):
-            save(Image.blend(a, new, i / frames))
+            t = i / frames; t = t * t * (3 - 2 * t)
+            save(Image.blend(a, new, t))
     save(new)
 
 def ease(t): return t * t * (3 - 2 * t)
 
+async def smooth_scroll_to(y):
+    pg = state["page"]
+    cur = await pg.evaluate("() => window.scrollY")
+    maxy = await pg.evaluate("() => document.documentElement.scrollHeight - window.innerHeight")
+    y = max(0, min(y, maxy))
+    dist = abs(y - cur)
+    if dist < 4: return
+    n = max(10, int(dist / 16))
+    for i in range(1, n + 1):
+        t = ease(i / n)
+        await pg.evaluate("v => window.scrollTo(0, v)", cur + (y - cur) * t)
+        await capture()
+    hold(4)
+
 async def move_to(sel):
     pg = state["page"]
     loc = pg.locator(sel).first
-    await loc.scroll_into_view_if_needed()
     box = await loc.bounding_box()
     if not box: return
+    vh = 720
+    if box["y"] < 70 or box["y"] + box["height"] > vh - 110:
+        cur = await pg.evaluate("() => window.scrollY")
+        await smooth_scroll_to(cur + box["y"] - 260)
+        box = await loc.bounding_box()
+        if not box: return
     tx, ty = box["x"] + min(box["width"] / 2, 60), box["y"] + box["height"] / 2
     sx, sy = state["cur"]
     dist = ((tx - sx) ** 2 + (ty - sy) ** 2) ** 0.5
@@ -96,16 +118,25 @@ async def pulse():
 class FilmPage:
     def __init__(self, page): self._p = page
     def __getattr__(self, k): return getattr(self._p, k)
-    async def _nav_after(self, before_url, prev):
+    async def _nav_after(self, before_url, prev, old_y=0):
         try: await self._p.wait_for_load_state("networkidle")
         except Exception: pass
-        if self._p.url != before_url: await crossfade(prev)
-        else: await capture(3)
+        if self._p.url != before_url:
+            same_page = self._p.url.split("?")[0] == before_url.split("?")[0]
+            if same_page and old_y > 40:
+                await self._p.evaluate("v => window.scrollTo(0, v)", old_y)
+                await crossfade(prev); hold(6)
+                await smooth_scroll_to(0)
+            else:
+                await crossfade(prev)
+        else:
+            await crossfade(prev)  # same address but the page changed (errors, toggles)
     async def click(self, sel, **kw):
         await move_to(sel); await pulse()
         before, prev = self._p.url, state["last"]
+        old_y = await self._p.evaluate("() => window.scrollY")
         await self._p.click(sel, **kw)
-        await self._nav_after(before, prev)
+        await self._nav_after(before, prev, old_y)
     async def fill(self, sel, value, **kw):
         await move_to(sel); await pulse()
         step = max(1, len(value) // 24)
@@ -126,7 +157,7 @@ class FilmPage:
         prev = state["last"]
         await self._p.set_viewport_size(size)
         state["mobile"] = size["width"] < 800
-        await asyncio.sleep(0.3); await capture(1); hold(10)
+        await asyncio.sleep(0.3); await crossfade(prev, 18); hold(10)
     @property
     def mouse(self):
         page = self._p
